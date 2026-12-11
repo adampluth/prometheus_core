@@ -11,7 +11,15 @@
 // SPDX-License-Identifier: MIT
 
 import { expect, test } from "vitest";
-import { loginPathFor, NAV_PATHS, navIdForPath, orgSettingsPath, PATHS, projectSettingsPath, safeNextPath } from "./paths.ts";
+import {
+  loginPathFor,
+  NAV_PATHS,
+  navIdForPath,
+  orgSettingsPath,
+  PATHS,
+  projectSettingsPath,
+  safeNextPath,
+} from "./paths.ts";
 
 test("every nav destination has a distinct URL", () => {
   const paths = Object.values(NAV_PATHS);
