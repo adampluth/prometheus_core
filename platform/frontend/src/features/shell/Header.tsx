@@ -45,7 +45,7 @@ function ThemePicker() {
   const [choice, setChoice] = useThemeChoice();
   return (
     <fieldset className="m-0 border-0 p-0 px-1 pb-2">
-      <legend className="px-2 pb-1.5 text-[10px] font-semibold uppercase text-base-content/50">Theme</legend>
+      <legend className="px-2 pb-1.5 text-[10px] font-semibold uppercase text-base-content/60">Theme</legend>
       <div className="grid grid-cols-3 gap-1 rounded-field bg-base-300/60 p-1">
         {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
           <label
@@ -87,7 +87,7 @@ export function Header({ title, onLogout, onToggleSettings }: Props) {
           wrapping out of the fixed-height bar. */}
       <div className="flex min-w-0 flex-col gap-0.5">
         <nav aria-label="Breadcrumb">
-          <ol className="flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap text-[10px] text-base-content/40">
+          <ol className="flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap text-[10px] text-base-content/60">
             <li>INL / Prometheus</li>
             {crumbs.map((crumb, i) => {
               const current = i === crumbs.length - 1;
@@ -126,7 +126,7 @@ export function Header({ title, onLogout, onToggleSettings }: Props) {
             role="button"
             className="flex items-center gap-2 rounded-md p-1.5 transition-colors hover:bg-base-300 cursor-pointer"
           >
-            <div className="flex size-8 items-center justify-center rounded-full bg-primary/20 text-xs font-semibold text-primary-text">
+            <div className="flex size-8 items-center justify-center rounded-full bg-primary/20 text-xs font-semibold text-base-content">
               {initials(user?.identifier)}
             </div>
             <div className="hidden flex-col text-left sm:flex">
@@ -134,7 +134,7 @@ export function Header({ title, onLogout, onToggleSettings }: Props) {
                 {user?.identifier ?? "User"}
               </span>
               {user?.role && (
-                <span className="text-[10px] uppercase leading-tight text-base-content/50">{user.role}</span>
+                <span className="text-[10px] uppercase leading-tight text-base-content/60">{user.role}</span>
               )}
             </div>
             <ChevronDown size={14} className="text-base-content/50" />
