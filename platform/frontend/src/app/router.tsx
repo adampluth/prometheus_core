@@ -15,10 +15,9 @@
  * comes from the loaders in ./guards, which run before a route renders. To add
  * a screen: add its path to PATHS, a pages/PageX.tsx, and an entry here.
  */
-import { createBrowserRouter, type LoaderFunctionArgs, type RouteObject } from "react-router";
+import { createBrowserRouter, redirect, type LoaderFunctionArgs, type RouteObject } from "react-router";
 import { prefetchAdminUsers } from "@/features/admin";
 import { LayoutApp } from "@/layouts/LayoutApp";
-import { PageAdmin } from "@/pages/PageAdmin";
 import { PageAgentRegistry } from "@/pages/PageAgentRegistry";
 import { PageApprovalQueue } from "@/pages/PageApprovalQueue";
 import { PageDataManagement } from "@/pages/PageDataManagement";
@@ -26,6 +25,7 @@ import { PageError } from "@/pages/PageError";
 import { PageJobsConsole } from "@/pages/PageJobsConsole";
 import { PageLogin } from "@/pages/PageLogin";
 import { PageNotFound } from "@/pages/PageNotFound";
+import { PageOrgSettings } from "@/pages/PageOrgSettings";
 import { PageProjectManagement } from "@/pages/PageProjectManagement";
 import { PageProjectSettings } from "@/pages/PageProjectSettings";
 import { PageSetup } from "@/pages/PageSetup";
@@ -33,12 +33,18 @@ import { PageWorkflows } from "@/pages/PageWorkflows";
 import { guestOnly, requireAdmin, requireUser, setupOnly } from "./guards";
 import { PATHS } from "./paths";
 
-/** Admin: the admin guard first, then start loading the users list (the
- * default sub-tab) so it's usually there when the page paints. */
+/** Org settings: the admin guard first, then start loading the users list (the
+ * default tab) so it's usually there when the page paints. */
 async function adminLoader(args: LoaderFunctionArgs) {
   await requireAdmin(args);
   prefetchAdminUsers();
   return null;
+}
+
+/** /admin was Org settings' address before it was renamed. Send old links
+ * there, keeping any query (e.g. ?tab=). */
+function legacyAdminRedirect({ request }: LoaderFunctionArgs) {
+  return redirect(PATHS.orgSettings + new URL(request.url).search);
 }
 
 /** Child paths are relative to the shell's "/". */
@@ -67,7 +73,8 @@ export const routes: RouteObject[] = [
           { path: child(PATHS.jobsConsole), element: <PageJobsConsole /> },
           // The tab is in the URL; /project-settings alone opens the first one.
           { path: `${child(PATHS.projectSettings)}/:tab?`, element: <PageProjectSettings /> },
-          { path: child(PATHS.admin), loader: adminLoader, element: <PageAdmin /> },
+          { path: child(PATHS.orgSettings), loader: adminLoader, element: <PageOrgSettings /> },
+          { path: child(PATHS.legacyAdmin), loader: legacyAdminRedirect },
           { path: "*", element: <PageNotFound /> },
         ],
       },
