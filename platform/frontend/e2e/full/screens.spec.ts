@@ -195,24 +195,17 @@ test("ROUTE-3, ROUTE-5: loading an unknown address opens the app's page-not-foun
 });
 
 /**
- * Behavior: Org settings keeps its selected tab in the address, and its old
- * address still works.
+ * Behavior: Admin's old address still works on the full stack.
  * - Given a signed-in admin,
  * - when the browser loads Admin's old address with a ?tab= in it,
- * - then the app moves to that tab's address in Org settings
- *   (/org-settings/<tab>), with the tab selected and its panel showing,
- * - and after a reload the same tab is still selected.
+ * - then nginx answers it with the app (200),
+ * - and the app moves to that tab's address in Org settings
+ *   (/org-settings/<tab>).
+ * Which tab shows for an address is covered by PageOrgSettings.dom.test.tsx.
  */
-test("Org settings opens the tab in its address, also from the old /admin address", async ({ page }) => {
+test("the old /admin address reaches Org settings at the tab it names", async ({ page }) => {
   const response = await page.goto("/admin?tab=signing-keys");
   expect(response?.status(), "nginx's answer for /admin").toBe(200);
 
   await expect(page).toHaveURL("/org-settings/signing-keys");
-  const signingKeys = page.getByRole("tab", { name: "Signing keys" });
-  await expect(signingKeys).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel", { name: "Signing keys" })).toBeVisible();
-
-  await page.reload();
-  await expect(page).toHaveURL("/org-settings/signing-keys");
-  await expect(signingKeys).toHaveAttribute("aria-selected", "true");
 });
