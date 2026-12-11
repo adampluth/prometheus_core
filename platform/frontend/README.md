@@ -76,7 +76,7 @@ To add a screen:
 
 1. Add its path to `PATHS` in `src/app/paths.ts`. If it's in the sidebar, also add it to `NAV_PATHS` and `features/shell/nav.tsx`.
 2. Add `pages/PageX.tsx` and the layout it renders (see "Every screen has a page and a layout" above).
-3. Add a route in `src/app/router.tsx`. Signed-in screens go under the `LayoutApp` route, which already requires sign-in. For extra access rules, give the route a `loader` from `src/app/guards.ts`, as Admin uses `requireAdmin`.
+3. Add a route in `src/app/router.tsx`. Signed-in screens go under the `LayoutApp` route, which already requires sign-in. For extra access rules, give the route a `loader` from `src/app/guards.ts`, as Org settings uses `requireAdmin`.
 
 The sidebar pins Project settings and then Admin to its bottom (`features/shell/LeftPanel.tsx`). Project settings shows to every signed-in user for now, until project roles exist. Admin shows to admins only.
 
@@ -86,6 +86,7 @@ Notes:
 - **Link with `<Link>`, `<NavLink>` or `<Button navTo>`,** not `window.location`, so navigation stays in the app.
 - **Params** (`/jobs-console/:jobId`) go in the route's `path`. Pages read them with `useParams()`. Add a helper next to `PATHS` that builds the URL, such as `jobPath(id)`.
 - **A page's tabs** go in the URL as an optional last segment (`/project-settings/:tab?`), so a tab can be linked and reloaded. The page sends the bare path, or a tab it doesn't know, to its first tab, and switching tabs replaces the history entry instead of adding one, so Back leaves the page. `PageProjectSettings` is the example; build tab URLs with a helper next to `PATHS` (`projectSettingsPath(tab)`).
+- **A renamed address keeps a redirect.** When a page moves, its old path stays in `PATHS` and the route table as a loader that redirects to the new one with the query kept, as `/admin` does to `/org-settings`.
 - **Unknown URLs** show `PageNotFound` inside the shell, and a route that throws shows `PageError`.
 - **Production:** nginx serves `index.html` for any path that isn't a file (`nginx/default.conf.template`), so a reload or deep link reaches the router.
 
@@ -133,7 +134,7 @@ const [createUser] = useCreateAdminUserMutation();
 
 `refetchOnMountOrArgChange` with a number of seconds shows the cached list at once when the user comes back to the screen, and fetches it again only when it's older than that, so a list a loader has just fetched isn't fetched twice. A change refetches its list straight away through its tag, whatever its age.
 
-**Starting a query before the page renders:** a route `loader` can call a feature's helper that dispatches the query's `initiate()` without awaiting it, as the `/admin` route does with `prefetchAdminUsers()`. The page's own hook then picks up the request already in flight.
+**Starting a query before the page renders:** a route `loader` can call a feature's helper that dispatches the query's `initiate()` without awaiting it, as the `/org-settings` route does with `prefetchAdminUsers()`. The page's own hook then picks up the request already in flight.
 
 ## Storybook
 
