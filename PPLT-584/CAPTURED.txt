@@ -1,0 +1,26 @@
+Ticket: PPLT-584
+PR branch: feat/PPLT-584-alert (origin = adampluth/prometheus_core)
+Branch head at capture: c9d58927871470b4953e6feb869e2aadbeb225d9
+Stack base: origin/feat/PPLT-629-surface-tokens 1706717203c3ae338580650b60d35f7d0360e0d6
+Captured from: local throwaway stack shots/PPLT-608-round1 (all 11 round-one branches cherry-picked on the base), Storybook 6020, Playwright Chromium, 2x scale
+Capture date: 2026-12-11 00:35 MST
+
+Files:
+  alert-error-dark.png
+  alert-error-light.png
+  alert-error-with-action-dark.png
+  alert-error-with-action-light.png
+  alert-info-dark.png
+  alert-info-light.png
+  alert-info-with-action-dark.png
+  alert-info-with-action-light.png
+  alert-plain-dark.png
+  alert-plain-light.png
+  alert-success-dark.png
+  alert-success-light.png
+  alert-success-with-action-dark.png
+  alert-success-with-action-light.png
+  alert-warning-dark.png
+  alert-warning-light.png
+  alert-warning-with-action-dark.png
+  alert-warning-with-action-light.png

@@ -1,0 +1,20 @@
+Ticket: PPLT-612
+PR branch: feat/PPLT-612-color-field (origin = adampluth/prometheus_core)
+Branch head at capture: 6daf24766c9a53b2d3c5b8a7bbef46b26f15028b
+Stack base: origin/feat/PPLT-629-surface-tokens 1706717203c3ae338580650b60d35f7d0360e0d6
+Captured from: local throwaway stack shots/PPLT-608-round1 (all 11 round-one branches cherry-picked on the base), Storybook 6020, Playwright Chromium, 2x scale
+Capture date: 2026-12-11 00:35 MST
+
+Files:
+  invalid-hex-dark.png
+  invalid-hex-light.png
+  open-dark.png
+  open-light.png
+  row-disabled-dark.png
+  row-disabled-light.png
+  row-with-description-dark.png
+  row-with-description-light.png
+  tiles-dark.png
+  tiles-light.png
+  tiles-linked-dark.png
+  tiles-linked-light.png

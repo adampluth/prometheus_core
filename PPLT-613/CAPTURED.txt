@@ -1,0 +1,20 @@
+Ticket: PPLT-613
+PR branch: feat/PPLT-613-segmented-choice (origin = adampluth/prometheus_core)
+Branch head at capture: 5c5d8167b7560cee716b324a62cd8a2de99bb569
+Stack base: origin/feat/PPLT-629-surface-tokens 1706717203c3ae338580650b60d35f7d0360e0d6
+Captured from: local throwaway stack shots/PPLT-608-round1 (all 11 round-one branches cherry-picked on the base), Storybook 6020, Playwright Chromium, 2x scale
+Capture date: 2026-12-11 00:35 MST
+
+Files:
+  filterchips-dark.png
+  filterchips-light.png
+  preset-picked-dark.png
+  preset-picked-light.png
+  presets-dark.png
+  presets-light.png
+  segmented-dark.png
+  segmented-light.png
+  segmented-second-picked-dark.png
+  segmented-second-picked-light.png
+
+Note: filterchips-*.png: FilterChips has no Storybook story, so it was shot from a throwaway story (not committed) showing the Agent Registry domain chips, "All" selected.

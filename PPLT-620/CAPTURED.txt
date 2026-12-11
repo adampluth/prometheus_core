@@ -1,0 +1,18 @@
+Ticket: PPLT-620
+Branch: feat/PPLT-620-project-name-logo-interactions
+Head SHA: 85dcbcb842a2fd0a22a0a8fcfb7ff18d47661be0
+Captured: 2026-12-11 01:05 MST
+How: built app (vite preview) with /api stubbed as in e2e/branding.spec.ts; 1440x900 viewport at 2x; cropped to the content area (right of the sidebar) or to the component
+Files:
+- logo-chosen-card-dark.png
+- logo-chosen-card-light.png
+- logo-chosen-dark.png
+- logo-chosen-light.png
+- name-edited-savebar-dark.png
+- name-edited-savebar-light.png
+- short-name-error-card-dark.png
+- short-name-error-card-light.png
+- short-name-error-dark.png
+- short-name-error-light.png
+Not captured:
+- none

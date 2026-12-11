@@ -1,0 +1,16 @@
+Ticket: PPLT-614
+Branch: feat/PPLT-614-org-settings-page
+Head SHA: d25022b3a79821fef55853c2184bd4fa1ffb6e3e
+Captured: 2026-12-11 01:53 MST (retook not-built-yet-focus-light.png and not-built-yet-focus-dark.png after the focus-ring fix; the other files are from the earlier run)
+How: built app (vite preview) with /api stubbed as in e2e/branding.spec.ts; 1440x900 viewport at 2x; cropped to the content area (right of the sidebar) or to the component
+Files:
+- groups-empty-dark.png
+- groups-empty-light.png
+- members-dark.png
+- members-light.png
+- not-built-yet-focus-dark.png
+- not-built-yet-focus-light.png
+- signing-keys-dark.png
+- signing-keys-light.png
+Not captured:
+- none. Notes: Not built yet panel with focus is the Agents & policies tab, the panel focused from the keyboard with Tab, now showing the primary-mark ring. Groups (empty) is the Not built yet panel on this branch. Members and Signing keys use stubbed sample rows.

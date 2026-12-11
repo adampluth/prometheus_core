@@ -1,0 +1,18 @@
+Ticket: PPLT-622
+Branch: feat/PPLT-622-project-theme-interactions
+Head SHA: 7475763c283f1154f110b247285ed2af5eedb506
+Captured: 2026-12-11 01:07 MST
+How: built app (vite preview) with /api stubbed as in e2e/branding.spec.ts; 1440x900 viewport at 2x; cropped to the content area (right of the sidebar) or to the component
+Files:
+- contrast-fail-savebar-dark.png
+- contrast-fail-savebar-light.png
+- editor-linked-off-dark.png
+- editor-linked-off-light.png
+- theme-card-failing-dark.png
+- theme-card-failing-light.png
+- theme-card-passing-dark.png
+- theme-card-passing-light.png
+- whole-tab-dark.png
+- whole-tab-light.png
+Not captured:
+- none (captured in the built app, not Storybook). Failing color: Panels #808080 in dark, #333333 in light (#808080 passes in light).

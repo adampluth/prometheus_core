@@ -1,0 +1,18 @@
+Ticket: PPLT-592
+PR branch: feat/PPLT-592-avatar (origin = adampluth/prometheus_core)
+Branch head at capture: a0e07805ce3cfcfe170b61cc6ce484c89622b2f9
+Stack base: origin/feat/PPLT-629-surface-tokens 1706717203c3ae338580650b60d35f7d0360e0d6
+Captured from: local throwaway stack shots/PPLT-608-round1 (all 11 round-one branches cherry-picked on the base), Storybook 6020, Playwright Chromium, 2x scale
+Capture date: 2026-12-11 00:35 MST
+
+Files:
+  avatar-beside-its-name-dark.png
+  avatar-beside-its-name-light.png
+  avatar-broken-image-dark.png
+  avatar-broken-image-light.png
+  avatar-round-sizes-dark.png
+  avatar-round-sizes-light.png
+  avatar-square-sizes-dark.png
+  avatar-square-sizes-light.png
+
+Note: avatar-*-sizes-*.png: taller than before (840x466) because the stories now have a third Mark row.

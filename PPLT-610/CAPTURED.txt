@@ -1,0 +1,23 @@
+Ticket: PPLT-610
+PR branch: feat/PPLT-610-on-this-page (origin = adampluth/prometheus_core)
+Branch head at capture: 4d32c9b68b95bc9ddb97289d41961a50853a35a1
+Stack base: origin/feat/PPLT-629-surface-tokens 1706717203c3ae338580650b60d35f7d0360e0d6
+Captured from: local throwaway stack shots/PPLT-608-round1 (all 11 round-one branches cherry-picked on the base), Storybook 6020, Playwright Chromium, 2x scale
+Capture date: 2026-12-11 00:35 MST
+
+Files:
+  default-dark.png
+  default-light.png
+  jumped-dark.png
+  jumped-light.png
+  long-labels-dark.png
+  long-labels-light.png
+  project-settings-dark.png
+  project-settings-light.png
+  scrolled-to-end-dark.png
+  scrolled-to-end-light.png
+
+Retaken 2026-12-11 01:52 MST: jumped-light.png, jumped-dark.png
+Branch head at retake: d3722033a4e39ca7b700f964adf70a4efd742b11
+Captured from: worktree prometheus_fix603 on feat/PPLT-610-on-this-page, Storybook 6031, story ui-onthispage--jumped (its play clicks "Org logo"), Playwright Chromium, 1100x520 at 2x
+Why: the jumped-to heading no longer draws a focus ring. The other eight files are unchanged from the capture above.

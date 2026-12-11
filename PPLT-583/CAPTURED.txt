@@ -1,0 +1,18 @@
+Ticket: PPLT-583
+PR branch: feat/PPLT-583-toggle (origin = adampluth/prometheus_core)
+Branch head at capture: 58cc7eea699f95cf4d05aedbbfcdfafc1de9b028
+Stack base: origin/feat/PPLT-629-surface-tokens 1706717203c3ae338580650b60d35f7d0360e0d6
+Captured from: local throwaway stack shots/PPLT-608-round1 (all 11 round-one branches cherry-picked on the base), Storybook 6020, Playwright Chromium, 2x scale
+Capture date: 2026-12-11 00:35 MST
+
+Files:
+  toggle-disabled-off-dark.png
+  toggle-disabled-off-light.png
+  toggle-disabled-on-dark.png
+  toggle-disabled-on-light.png
+  toggle-hidden-label-dark.png
+  toggle-hidden-label-light.png
+  toggle-off-dark.png
+  toggle-off-light.png
+  toggle-on-dark.png
+  toggle-on-light.png

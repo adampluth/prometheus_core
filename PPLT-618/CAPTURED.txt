@@ -1,0 +1,14 @@
+Ticket: PPLT-618
+Branch: feat/PPLT-618-org-branding-interactions
+Head SHA: 5c96afdec075dc495a4f945f26acf218833a5238
+Captured: 2026-12-11 01:09 MST
+How: built app (vite preview) with /api stubbed as in e2e/branding.spec.ts; 1440x900 viewport at 2x; cropped to the content area (right of the sidebar) or to the component
+Files:
+- default-theme-custom-editor-dark.png
+- default-theme-custom-editor-light.png
+- org-branding-tab-dark.png
+- org-branding-tab-light.png
+- unsaved-change-savebar-dark.png
+- unsaved-change-savebar-light.png
+Not captured:
+- none

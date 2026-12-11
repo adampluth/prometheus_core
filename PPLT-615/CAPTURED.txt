@@ -1,0 +1,12 @@
+Ticket: PPLT-615
+Branch: feat/PPLT-615-project-settings-page
+Head SHA: 4fe5d51036a1ddd5997d43085d872e4c0bfa5de7
+Captured: 2026-12-11 01:53 MST (retook tab-focus-light.png and tab-focus-dark.png after the focus-ring fix; the other files are from the earlier run)
+How: built app (vite preview) with /api stubbed as in e2e/branding.spec.ts; 1440x900 viewport at 2x; cropped to the content area (right of the sidebar) or to the component
+Files:
+- branding-tab-placeholder-dark.png
+- branding-tab-placeholder-light.png
+- tab-focus-dark.png
+- tab-focus-light.png
+Not captured:
+- none

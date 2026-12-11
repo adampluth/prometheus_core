@@ -1,0 +1,20 @@
+Ticket: PPLT-588
+PR branch: feat/PPLT-588-save-bar (origin = adampluth/prometheus_core)
+Branch head at capture: bfc4eea568a2919ce59cd085442e9ddc5b110aa7
+Stack base: origin/feat/PPLT-629-surface-tokens 1706717203c3ae338580650b60d35f7d0360e0d6
+Captured from: local throwaway stack shots/PPLT-608-round1 (all 11 round-one branches cherry-picked on the base), Storybook 6020, Playwright Chromium, 2x scale
+Capture date: 2026-12-11 00:35 MST
+
+Files:
+  savebar-failed-dark.png
+  savebar-failed-focus-dark.png
+  savebar-failed-focus-light.png
+  savebar-failed-light.png
+  savebar-saving-dark.png
+  savebar-saving-light.png
+  savebar-several-fields-dark.png
+  savebar-several-fields-light.png
+  savebar-unsaved-dark.png
+  savebar-unsaved-light.png
+
+Note: savebar-failed-focus-*.png: the Failed story with keyboard focus tabbed onto Try again.

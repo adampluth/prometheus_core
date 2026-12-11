@@ -1,0 +1,20 @@
+Ticket: PPLT-611
+PR branch: feat/PPLT-611-file-drop (origin = adampluth/prometheus_core)
+Branch head at capture: 612234df13c8d2d8280bd7c9db2d6f33c2fc0706
+Stack base: origin/feat/PPLT-629-surface-tokens 1706717203c3ae338580650b60d35f7d0360e0d6
+Captured from: local throwaway stack shots/PPLT-608-round1 (all 11 round-one branches cherry-picked on the base), Storybook 6020, Playwright Chromium, 2x scale
+Capture date: 2026-12-11 00:35 MST
+
+Files:
+  FileDrop-drag-over-dark.png
+  FileDrop-drag-over-light.png
+  FileDrop-empty-dark.png
+  FileDrop-empty-light.png
+  FileDrop-focus-dark.png
+  FileDrop-focus-light.png
+  FileDrop-no-hint-dark.png
+  FileDrop-no-hint-light.png
+  FileDrop-rejected-file-dark.png
+  FileDrop-rejected-file-light.png
+
+Note: FileDrop-focus-*.png: the Empty story with keyboard focus moved in by one Tab.

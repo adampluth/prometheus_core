@@ -1,0 +1,16 @@
+Ticket: PPLT-621
+Branch: feat/PPLT-621-shell-branding
+Head SHA: 404d0a55e02e2fe3baef3bd598c35c12d4c6d70c
+Captured: 2026-12-11 01:11 MST
+How: built app (vite preview) with /api stubbed as in e2e/branding.spec.ts; 1440x900 viewport at 2x; cropped to the content area (right of the sidebar) or to the component
+Files:
+- sidebar-collapsed-default-mark-dark.png
+- sidebar-collapsed-default-mark-light.png
+- sidebar-collapsed-org-logo-dark.png
+- sidebar-collapsed-org-logo-light.png
+- sidebar-expanded-default-mark-dark.png
+- sidebar-expanded-default-mark-light.png
+- sidebar-expanded-org-logo-dark.png
+- sidebar-expanded-org-logo-light.png
+Not captured:
+- none. Org logo: this branch has no UI that sets one, so the capture script swapped the placeholder orgLogoUrl (null) for a sample SVG in the served bundle (in the browser only; no repo change). Sidebar crops are the full 900px-tall viewport.
