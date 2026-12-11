@@ -40,6 +40,7 @@ export const UPDATES: Update[] = [
     ticket: "PPLT-613",
     summary:
       "Unselected chips in FilterChips have a line-strong border, as other control outlines and the new SegmentedChoice's chips do, instead of base-300, which disappeared on a base-300 surface in the light theme. The selected chip keeps its primary-mark border and tint.",
+    action: "Nothing.",
   },
   {
     date: null,
@@ -119,9 +120,6 @@ export const UPDATES: Update[] = [
       "A new shared component: an inline message that stays on the page, in info, success, warning and error, each with its own icon (error is a circled X, so it doesn't look like Dismiss). It takes a title, a message, an optional action button and an optional Dismiss. A message of null, false or an empty string draws no empty row. Errors and warnings are announced to screen readers when they appear. The app's own alerts now use it instead of DaisyUI's alert class.",
     action:
       "Use Alert instead of DaisyUI's alert class for a message on the page. A floating message is still ErrorToast. Pass announce={false} for an error that's on the page from the start.",
-  },
-  {
-    date: null,
   },
   {
     date: null,
