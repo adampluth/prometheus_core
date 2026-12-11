@@ -10,11 +10,12 @@
 //
 // SPDX-License-Identifier: MIT
 
-/* Tabs in each variant, with counts and with a divider (PPLT-614). The
+/* Tabs in each variant, with counts, with keyboard focus (PPLT-615) and with a divider (PPLT-614). The
  * selection is held in the story, so clicking and the arrow keys work. */
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Tabs, type Tab } from "./Tabs";
+import { expect, userEvent, within } from "storybook/test";
 
 /** Tabs with the selection held in state, as a page holds it. */
 function Stateful({ tabs, variant, label }: { tabs: Tab[]; variant?: "underline" | "pill"; label: string }) {
@@ -91,3 +92,15 @@ export const WithDivider: Story = {
     ],
   },
 };
+
+/** Reach the selected tab with the keyboard, so its focus ring shows. */
+const focusTab: Story["play"] = async ({ canvasElement }) => {
+  await userEvent.tab();
+  await expect(within(canvasElement).getByRole("tab", { selected: true })).toHaveFocus();
+};
+
+/** The shared focus ring on an underline tab, set off the label. */
+export const UnderlineFocused: Story = { args: Underline.args, play: focusTab };
+
+/** The shared focus ring on a pill tab. */
+export const PillFocused: Story = { args: Pill.args, play: focusTab };
