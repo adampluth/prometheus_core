@@ -85,8 +85,8 @@ Notes:
 - **Loaders gate access.** A guard either returns or throws a `redirect`. Pages load their own data through RTK Query hooks; a loader may *start* a page's query early (see "Server data"), but never waits for it or returns data.
 - **Link with `<Link>`, `<NavLink>` or `<Button navTo>`,** not `window.location`, so navigation stays in the app.
 - **Params** (`/jobs-console/:jobId`) go in the route's `path`. Pages read them with `useParams()`. Add a helper next to `PATHS` that builds the URL, such as `jobPath(id)`.
-- **A page's tabs** go in the URL as an optional last segment (`/project-settings/:tab?`), so a tab can be linked and reloaded. The page sends the bare path, or a tab it doesn't know, to its first tab, and switching tabs replaces the history entry instead of adding one, so Back leaves the page. `PageProjectSettings` is the example; build tab URLs with a helper next to `PATHS` (`projectSettingsPath(tab)`).
-- **A renamed address keeps a redirect.** When a page moves, its old path stays in `PATHS` and the route table as a loader that redirects to the new one with the query kept, as `/admin` does to `/org-settings`.
+- **A page's tabs go in the path** as an optional last segment (`/org-settings/:tab?`, e.g. `/org-settings/signing-keys`), so a reload or a shared link opens the same tab. The page reads it with `useParams()`, sends the bare path or a tab it doesn't know (or that the user can't see) to its first tab, and changes tabs with `replace` so Back leaves the page rather than stepping through them. Build tab URLs with a helper next to `PATHS` (`orgSettingsPath(tab)`). Org settings is the example.
+- **A renamed address keeps a redirect.** When a page moves, its old path stays in `PATHS` and the route table as a loader that redirects to the new one, as `/admin` does to `/org-settings` (moving an old `?tab=x` into the path, `/org-settings/x`).
 - **Unknown URLs** show `PageNotFound` inside the shell, and a route that throws shows `PageError`.
 - **Production:** nginx serves `index.html` for any path that isn't a file (`nginx/default.conf.template`), so a reload or deep link reaches the router.
 

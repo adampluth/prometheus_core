@@ -31,7 +31,7 @@ import { PageProjectSettings } from "@/pages/PageProjectSettings";
 import { PageSetup } from "@/pages/PageSetup";
 import { PageWorkflows } from "@/pages/PageWorkflows";
 import { guestOnly, requireAdmin, requireUser, setupOnly } from "./guards";
-import { PATHS } from "./paths";
+import { orgSettingsPath, PATHS } from "./paths";
 
 /** Org settings: the admin guard first, then start loading the users list (the
  * default tab) so it's usually there when the page paints. */
@@ -42,9 +42,11 @@ async function adminLoader(args: LoaderFunctionArgs) {
 }
 
 /** /admin was Org settings' address before it was renamed. Send old links
- * there, keeping any query (e.g. ?tab=). */
+ * there, with a `?tab=` value moved into the path (/admin?tab=x goes to
+ * /org-settings/x). The page sends an unknown tab on to Members & roles. */
 function legacyAdminRedirect({ request }: LoaderFunctionArgs) {
-  return redirect(PATHS.orgSettings + new URL(request.url).search);
+  const tab = new URL(request.url).searchParams.get("tab");
+  return redirect(tab ? orgSettingsPath(encodeURIComponent(tab)) : PATHS.orgSettings);
 }
 
 /** Child paths are relative to the shell's "/". */
@@ -73,7 +75,11 @@ export const routes: RouteObject[] = [
           { path: child(PATHS.jobsConsole), element: <PageJobsConsole /> },
           // The tab is in the URL; /project-settings alone opens the first one.
           { path: `${child(PATHS.projectSettings)}/:tab?`, element: <PageProjectSettings /> },
-          { path: child(PATHS.orgSettings), loader: adminLoader, element: <PageOrgSettings /> },
+          {
+            path: `${child(PATHS.orgSettings)}/:tab?`,
+            loader: adminLoader,
+            element: <PageOrgSettings />,
+          },
           { path: child(PATHS.legacyAdmin), loader: legacyAdminRedirect },
           { path: "*", element: <PageNotFound /> },
         ],

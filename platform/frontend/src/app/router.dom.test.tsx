@@ -188,12 +188,22 @@ test("an admin sees Project settings just above Org settings at the bottom of th
   expect(settings.nextElementSibling).toBe(orgLink);
 });
 
-test("an old /admin link goes to Org settings, keeping its tab", async () => {
+test.each([
+  ["/admin", "/org-settings"],
+  ["/admin?tab=signing-keys", "/org-settings/signing-keys"],
+])("an old %s link goes to Org settings (%s)", async (from, to) => {
   setCurrentUser(ADMIN);
-  const router = open("/admin?tab=signing-keys");
+  const router = open(from);
   expect(await screen.findByText("Org settings page")).toBeVisible();
-  expect(router.state.location.pathname).toBe("/org-settings");
-  expect(router.state.location.search).toBe("?tab=signing-keys");
+  expect(router.state.location.pathname).toBe(to);
+  expect(router.state.location.search).toBe("");
+});
+
+test("a tab in Org settings' path opens Org settings", async () => {
+  setCurrentUser(ADMIN);
+  open("/org-settings/signing-keys");
+  expect(await screen.findByText("Org settings page")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Org settings" })).toHaveAttribute("aria-current", "page");
 });
 
 test("an unknown URL shows Not Found inside the shell", async () => {

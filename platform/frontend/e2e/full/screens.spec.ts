@@ -98,7 +98,8 @@ const SCREENS: Screen[] = [
   },
   {
     link: "Org settings",
-    path: "/org-settings",
+    // The bare path goes to the default tab's own address
+    path: "/org-settings/members",
     title: "Org settings",
     // Real data from the backend: the admin every test signs in as
     content: (main) => main.getByRole("cell", { name: E2E_ADMIN.username, exact: true }),
@@ -197,21 +198,21 @@ test("ROUTE-3, ROUTE-5: loading an unknown address opens the app's page-not-foun
  * Behavior: Org settings keeps its selected tab in the address, and its old
  * address still works.
  * - Given a signed-in admin,
- * - when the browser loads Admin's old address with a tab in it,
- * - then the app moves to Org settings with that tab selected and its panel
- *   showing,
+ * - when the browser loads Admin's old address with a ?tab= in it,
+ * - then the app moves to that tab's address in Org settings
+ *   (/org-settings/<tab>), with the tab selected and its panel showing,
  * - and after a reload the same tab is still selected.
  */
 test("Org settings opens the tab in its address, also from the old /admin address", async ({ page }) => {
   const response = await page.goto("/admin?tab=signing-keys");
   expect(response?.status(), "nginx's answer for /admin").toBe(200);
 
-  await expect(page).toHaveURL("/org-settings?tab=signing-keys");
+  await expect(page).toHaveURL("/org-settings/signing-keys");
   const signingKeys = page.getByRole("tab", { name: "Signing keys" });
   await expect(signingKeys).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tabpanel", { name: "Signing keys" })).toBeVisible();
 
   await page.reload();
-  await expect(page).toHaveURL("/org-settings?tab=signing-keys");
+  await expect(page).toHaveURL("/org-settings/signing-keys");
   await expect(signingKeys).toHaveAttribute("aria-selected", "true");
 });

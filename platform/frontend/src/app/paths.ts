@@ -52,6 +52,11 @@ export function projectSettingsPath(tab: string): string {
   return `${PATHS.projectSettings}/${tab}`;
 }
 
+/** The URL of one Org settings tab, e.g. /org-settings/signing-keys. */
+export function orgSettingsPath(tab: string): string {
+  return `${PATHS.orgSettings}/${tab}`;
+}
+
 /** The sidebar destination a URL belongs to, or null for one outside the nav
  * (e.g. a not-found URL). A nested URL such as /workflows/builder belongs to
  * its section. */
