@@ -124,7 +124,7 @@ for (const theme of THEMES) {
     for (const text of [
       screen.getByText("Colors for", { selector: "p" }),
       screen.getByText("Light and dark each get their own set."),
-      screen.getByText("Status colors are fixed"),
+      screen.getByText("Status colors", { selector: "h4" }),
       screen.getByText(THEME_APPLIES_NOTE),
     ]) {
       expect(contrastRatio(colorOf(text), card), text.textContent!).toBeGreaterThanOrEqual(4.5);
